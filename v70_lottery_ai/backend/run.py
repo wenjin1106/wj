@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""
+V70 彩票AI工作台 - 启动脚本
+"""
+import uvicorn
+from app.config.settings import settings
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "app.main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=settings.DEBUG,
+        log_level="info",
+    )
